@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -930,10 +930,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2026-q3-rubin-cpx-prefill-disaggregation-c-sdk-consistent-hashing-planned" class="md-nav__link">
+  <a href="#2026-q3-prefill-disaggregation-c-sdk-consistent-hashing-planned" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2026 Q3: Rubin CPX Prefill Disaggregation, C++ SDK &amp; Consistent Hashing (Planned)
+        2026 Q3: Prefill Disaggregation, C++ SDK &amp; Consistent Hashing (Planned)
       
     </span>
   </a>
@@ -1044,10 +1044,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2026-q3-rubin-cpx-prefill-disaggregation-c-sdk-consistent-hashing-planned" class="md-nav__link">
+  <a href="#2026-q3-prefill-disaggregation-c-sdk-consistent-hashing-planned" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2026 Q3: Rubin CPX Prefill Disaggregation, C++ SDK &amp; Consistent Hashing (Planned)
+        2026 Q3: Prefill Disaggregation, C++ SDK &amp; Consistent Hashing (Planned)
       
     </span>
   </a>
@@ -1093,9 +1093,9 @@
 <h1 id="nexuskv-high-velocity-technical-roadmap-2026-quarterly-plan">🧭 NexusKV High-Velocity Technical Roadmap (2026 Quarterly Plan)</h1>
 <hr />
 <h2 id="1-2026-state-of-the-art-llm-inference-hardware-interconnects">💡 1. 2026 State-of-the-Art LLM Inference &amp; Hardware Interconnects</h2>
-<p>In 2026, the LLM inference ecosystem is undergoing rapid evolution led by <strong>DeepSeek-V4</strong> and the <strong>NVIDIA Vera Rubin / Blackwell Ultra</strong> platforms:</p>
+<p>The 2026 roadmap covers <strong>DeepSeek-V4</strong> and the challenges of sharing inference state across heterogeneous accelerators.</p>
 <ol>
-<li><strong>Hardware-Assisted Prefill-Decode (PD) Offloading</strong>: With the introduction of <strong>NVIDIA Rubin CPX</strong> (a dedicated prefill accelerator) and Rubin HBM4 GPUs, Prefill and Decode are physically decoupled at the silicon level.</li>
+<li><strong>Prefill-decode (PD) disaggregation</strong> places prefill and decode on separate accelerators. The prefill worker transfers the prompt state to the decode worker.</li>
 <li><strong>DeepSeek-V4 Hybrid Attention (CSA + HCA)</strong>: DeepSeek-V4 introduces <strong>Compressed Sparse Attention (CSA)</strong> and <strong>Heavily Compressed Attention (HCA)</strong> for 1M+ token contexts, reducing KV memory burden by 90% compared to V3.</li>
 <li><strong>High-Speed Interconnects &amp; Fabric-Attached Memory</strong>: Physical transport is shifting to <strong>6th-Gen NVLink</strong>, <strong>UALink 2.0 open fabric</strong>, and <strong>CXL 3.1</strong> rack-scale memory pools.</li>
 <li><strong>NVFP4 Quantization &amp; Agentic Multi-Branch CoW</strong>: Under NVFP4 low-precision inference, the state layer natively aligns FP4 quantization scales and supports zero-overhead Copy-on-Write prefix sharing for Tree-of-Thought (ToT) agentic search.</li>
@@ -1115,8 +1115,8 @@
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>                                           │
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                                           ▼
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a> ┌───────────────────────────────────────────────────────────────────────────────────┐
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a> │ 2026 Q3 (Planned): Rubin CPX Prefill Disaggregation, C++ SDK &amp; Consistent Hashing │
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a> │ - Rubin CPX Prefill Offloading / RCU Lock-Free Radix Tree / C++ SDK / Self-Healing │
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a> │ 2026 Q3 (Planned): Prefill Disaggregation, C++ SDK &amp; Consistent Hashing           │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a> │ - PD Handshake / RCU Lock-Free Radix Tree / C++ SDK / Self-Healing                │
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a> └─────────────────────────────────────────┬─────────────────────────────────────────┘
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>                                           │
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>                                           ▼
@@ -1142,9 +1142,9 @@
 <li>[x] <strong>Universal Sparse/Block Attention &amp; Quantization Scale Primitives</strong>: Abstracted <code>SPARSE_INDEXED_STATE</code> generic topology primitive and <code>SCALE_TENSOR</code> quantization alignment contracts.</li>
 </ul>
 <hr />
-<h3 id="2026-q3-rubin-cpx-prefill-disaggregation-c-sdk-consistent-hashing-planned">2026 Q3: Rubin CPX Prefill Disaggregation, C++ SDK &amp; Consistent Hashing (Planned)</h3>
+<h3 id="2026-q3-prefill-disaggregation-c-sdk-consistent-hashing-planned">2026 Q3: Prefill Disaggregation, C++ SDK &amp; Consistent Hashing (Planned)</h3>
 <ul>
-<li>[ ] <strong>NVIDIA Rubin CPX Hardware PD Handshake</strong>: Hardware-level <code>pd_disaggregate_handshake</code> offloading for Rubin CPX prefill processors (<code>rubin_handshake.py</code> session contract).</li>
+<li>[ ] Extend the existing session contract with a <strong>hardware-assisted PD handshake</strong> to coordinate state transfers between accelerators.</li>
 <li>[ ] <strong>Lock-Free Concurrent Radix Tree</strong>: RCU (Read-Copy-Update) node traversal in <code>nxradixtree-core</code> for high CPU core concurrency.</li>
 <li>[x] <strong>Header-Only C++ Client SDK Production Enhancements</strong>: Lightweight C++ client library with fail-open health checks (<code>nexuskv_client.h</code>) for TensorRT-LLM, LMDeploy, and custom C++ gateways.</li>
 <li>[x] <strong>Consistent Hash Ring Self-Healing</strong>: Virtual node hash ring in Go control plane with node health probing (<code>hashring.go</code>) for smooth worker failover and scaling.</li>
@@ -1210,10 +1210,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1061,26 +1061,26 @@
 <h3 id="3-deepseek-dsa-deepseek-sparse-attention">3. DeepSeek DSA (DeepSeek Sparse Attention 稀疏注意力)</h3>
 <p>适用于长文本稀疏注意力选择。
 * <strong>物理张量</strong>:
-  * 稀疏块数据 $\mathbf{X}<em _text_topk="\text{topk">{\text{sparse}} \in \mathbb{R}^{K</em>$
-  * Selector 路由索引表 $\mathbf{I}}} \times S_{\text{block}} \times H \times D<em _text_topk="\text{topk">{\text{sparse}} \in \mathbb{Z}^{K</em>$
+  * 稀疏块数据 $\mathbf{X}<em _text_topk>{\text{sparse}} \in \mathbb{R}^{K</em>$
+  * Selector 路由索引表 $\mathbf{I}}} \times S_{\text{block}} \times H \times D<em _text_topk>{\text{sparse}} \in \mathbb{Z}^{K</em>$
 * }}<strong>调度处理</strong>: 结合动态 Top-K 索引匹配，按需拉取物理 Block。</p>
 <h3 id="4-kimi-kda-delta-attention-checkpoint">4. Kimi KDA / Delta Attention (循环终端 Checkpoint)</h3>
 <p>适用于 Kimi K3 超长上下文 (10M+ Token) 循环衰减注意力。
 * <strong>物理张量</strong>:
-  * 终端循环状态矩阵 $\mathbf{h}<em _text_state="\text{state">t \in \mathbb{R}^{d</em>$
-  * 滑动窗口历史衰减因子 $\boldsymbol{\gamma}}} \times d_{\text{state}}<em _text_state="\text{state">t \in \mathbb{R}^{d</em>$
+  * 终端循环状态矩阵 $\mathbf{h}<em _text_state>t \in \mathbb{R}^{d</em>$
+  * 滑动窗口历史衰减因子 $\boldsymbol{\gamma}}} \times d_{\text{state}}<em _text_state>t \in \mathbb{R}^{d</em>$
 * }}<strong>存储特性</strong>: 以 Token 级 Segment 为单位生成常驻 Checkpoint，复用时直接从终端 $h_t$ 增量推演。</p>
 <h3 id="5-mamba2-selective-ssm">5. Mamba2 / Selective SSM (选择性状态空间模型)</h3>
 <p>适用于 Jamba、Mamba-2-Hybrid 架构。
 * <strong>物理张量</strong>:
-  * SSM 循环隐状态 $\mathbf{h}<em _text_conv="\text{conv">t \in \mathbb{R}^{B \times H \times N \times D}$
+  * SSM 循环隐状态 $\mathbf{h}<em _text_conv>t \in \mathbb{R}^{B \times H \times N \times D}$
   * 1D 卷积时间窗口缓冲区 $\mathbf{x}</em>$
 * }} \in \mathbb{R}^{B \times (d_{\text{inner}} + 2 \cdot d_{\text{state}}) \times K_{\text{width}}<strong>存储特性</strong>: 无需保存全量序列 KV，仅保存固定 $O(N \cdot D)$ 字节的 State Checkpoint。</p>
 <h3 id="6-deepseek-nsa-native-sparse-attention">6. DeepSeek NSA (Native Sparse Attention 原生稀疏注意力)</h3>
 <p>适用于 2026/2027 原生稀疏长文本模型。
 * <strong>物理张量</strong>:
-  * 粗粒度摘要块 (Compressed Summary Blocks) $\mathbf{S}<em _text_block="\text{block">{\text{summary}} \in \mathbb{R}^{\frac{L}{l</em>$
-  * 精细度选择块 (Selected Fine Blocks) $\mathbf{S}}}} \times D<em _text_block="\text{block">{\text{selected}} \in \mathbb{R}^{K \times l</em>$}} \times D</p>
+  * 粗粒度摘要块 (Compressed Summary Blocks) $\mathbf{S}<em _text_block>{\text{summary}} \in \mathbb{R}^{\frac{L}{l</em>$
+  * 精细度选择块 (Selected Fine Blocks) $\mathbf{S}}}} \times D<em _text_block>{\text{selected}} \in \mathbb{R}^{K \times l</em>$}} \times D</p>
 <h3 id="7-vision-kv-cache-dit-qwen2-vl-sora">7. 多模态音视频 Vision KV Cache (DiT / Qwen2-VL / Sora)</h3>
 <p>适用于 Qwen2-VL、LLaVA-NeXT、Sora 类视频生成/理解模型。
 * <strong>物理张量</strong>:
@@ -1208,10 +1208,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

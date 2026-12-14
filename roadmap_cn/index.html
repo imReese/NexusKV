@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -904,10 +904,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2026-q3-rubin-cpx-prefill-c-sdk" class="md-nav__link">
+  <a href="#2026-q3-prefill-c-sdk" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2026 Q3: Rubin CPX Prefill 解耦、C++ SDK 与一致性哈希 (计划中)
+        2026 Q3: Prefill 解耦、C++ SDK 与一致性哈希 (计划中)
       
     </span>
   </a>
@@ -1046,10 +1046,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2026-q3-rubin-cpx-prefill-c-sdk" class="md-nav__link">
+  <a href="#2026-q3-prefill-c-sdk" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2026 Q3: Rubin CPX Prefill 解耦、C++ SDK 与一致性哈希 (计划中)
+        2026 Q3: Prefill 解耦、C++ SDK 与一致性哈希 (计划中)
       
     </span>
   </a>
@@ -1095,9 +1095,9 @@
 <h1 id="nexuskv-2026">🧭 NexusKV 高速演进路线图 (2026 季度规划)</h1>
 <hr />
 <h2 id="1-2026">💡 1. 2026 前沿大模型推理与硬件互联演进</h2>
-<p>在 2026 年，大模型推理生态正在经历由 <strong>DeepSeek-V4</strong> 与 <strong>NVIDIA Vera Rubin / Blackwell Ultra</strong> 平台主导的剧烈演进：</p>
+<p>2026 年的路线图涵盖 <strong>DeepSeek-V4</strong>，重点关注异构加速器之间的推理状态共享。</p>
 <ol>
-<li><strong>硬件辅助 Prefill-Decode (PD) 分离</strong>: 随着 <strong>NVIDIA Rubin CPX</strong>（专用 Prefill 加速芯片）和 Rubin HBM4 GPU 的推出，Prefill 与 Decode 在物理芯片层实现了真正的解耦。</li>
+<li><strong>Prefill-Decode (PD) 分离</strong>将两个阶段分配到不同的加速器上。Prefill 节点处理完提示词后，将推理状态传给 Decode 节点。</li>
 <li><strong>DeepSeek-V4 混合注意力 (CSA + HCA)</strong>: DeepSeek-V4 引入了 <strong>压缩稀疏注意力 (CSA)</strong> 与 <strong>重度压缩注意力 (HCA)</strong> 架构，针对 100 万 Token 以上超长上下文，将 KV 显存开销降低 90%。</li>
 <li><strong>极速互联与 Fabric 挂载内存</strong>: 物理传输正向 <strong>第 6 代 NVLink</strong>、<strong>UALink 2.0 开放 Fabric 协议</strong> 以及 <strong>CXL 3.1</strong> 机架级共享内存池演进。</li>
 <li><strong>NVFP4 量化与 Agent 多分支 CoW</strong>: 在 NVFP4 低精度推理下，状态层原生对齐 FP4 量化 Scale 因子，并为 Tree-of-Thought (ToT) Agentic 搜索提供零开销 Copy-on-Write 前缀共享。</li>
@@ -1117,8 +1117,8 @@
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>                                           │
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                                           ▼
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a> ┌───────────────────────────────────────────────────────────────────────────────────┐
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a> │ 2026 Q3 (计划中): Rubin CPX Prefill 解耦、C++ SDK 与一致性哈希                        │
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a> │ - Rubin CPX Prefill 卸载 / RCU 无锁 Radix Tree / C++ SDK / 自愈机制               │
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a> │ 2026 Q3 (计划中): Prefill 解耦、C++ SDK 与一致性哈希                              │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a> │ - PD 握手 / RCU 无锁 Radix Tree / C++ SDK / 自愈机制                              │
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a> └─────────────────────────────────────────┬─────────────────────────────────────────┘
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>                                           │
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>                                           ▼
@@ -1144,9 +1144,9 @@
 <li>[x] <strong>通用稀疏/块状注意力与量化 Scale 原语</strong>: 抽象 <code>SPARSE_INDEXED_STATE</code> 拓扑原语与 <code>SCALE_TENSOR</code> 量化 Scale 对齐契约。</li>
 </ul>
 <hr />
-<h3 id="2026-q3-rubin-cpx-prefill-c-sdk">2026 Q3: Rubin CPX Prefill 解耦、C++ SDK 与一致性哈希 (计划中)</h3>
+<h3 id="2026-q3-prefill-c-sdk">2026 Q3: Prefill 解耦、C++ SDK 与一致性哈希 (计划中)</h3>
 <ul>
-<li>[ ] <strong>NVIDIA Rubin CPX 硬件 PD 握手</strong>: 针对 Rubin CPX Prefill 芯片的 <code>pd_disaggregate_handshake</code> 硬件卸载逻辑 (<code>rubin_handshake.py</code> 会话契约)。</li>
+<li>[ ] 在现有会话契约中加入<strong>硬件辅助的 PD 握手</strong>，协调加速器之间的状态传输。</li>
 <li>[ ] <strong>无锁并发 Radix Tree</strong>: <code>nxradixtree-core</code> 中的 RCU (Read-Copy-Update) 节点遍历，提升 CPU 多核并发。</li>
 <li>[x] ** Header-Only C++ Client SDK 增强**: 轻量级 C++ 客户端库 (<code>nexuskv_client.h</code>)，提供 Fail-Open 内存锁定与 <code>health_check()</code> 接口。</li>
 <li>[x] <strong>一致性哈希环自愈机制</strong>: Go 控制面虚拟节点哈希环 (<code>hashring.go</code>)，提供节点健康探测与平滑故障转移。</li>
@@ -1212,10 +1212,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
