@@ -15,7 +15,7 @@ class CostProfilePreset(StrEnum):
 @dataclass(slots=True)
 class BandwidthConfig:
     # Bandwidth in Bytes / second
-    device_hbm_bw: float = 3.35e12  # 3.35 TB/s (H100 HBM3)
+    device_hbm_bw: float = 3.35e12  # 3.35 TB/s
     host_dram_bw: float = 2.0e11  # 200 GB/s (PCIe Gen5 x16)
     local_ssd_bw: float = 7.0e9  # 7 GB/s (NVMe Gen4)
     remote_shared_bw: float = 5.0e10  # 50 GB/s (400Gbps RDMA)
@@ -51,7 +51,7 @@ class CostEstimateResult:
 @dataclass(slots=True)
 class CostEstimator:
     bandwidth_config: BandwidthConfig = field(default_factory=BandwidthConfig)
-    # Prefill computation cost per token in seconds (e.g. 5 microseconds/token for 70B model on H100)
+    # Estimated prefill time in seconds per token.
     time_per_token_prefill_sec: float = 5.0e-6
     # Fixed scheduling overhead in seconds
     schedule_overhead_sec: float = 1.0e-4

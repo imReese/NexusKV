@@ -4,9 +4,9 @@
 
 ## 💡 1. 2026 前沿大模型推理与硬件互联演进
 
-在 2026 年，大模型推理生态正在经历由 **DeepSeek-V4** 与 **NVIDIA Vera Rubin / Blackwell Ultra** 平台主导的剧烈演进：
+2026 年的路线图涵盖 **DeepSeek-V4**，重点关注异构加速器之间的推理状态共享。
 
-1. **硬件辅助 Prefill-Decode (PD) 分离**: 随着 **NVIDIA Rubin CPX**（专用 Prefill 加速芯片）和 Rubin HBM4 GPU 的推出，Prefill 与 Decode 在物理芯片层实现了真正的解耦。
+1. **Prefill-Decode (PD) 分离**将两个阶段分配到不同的加速器上。Prefill 节点处理完提示词后，将推理状态传给 Decode 节点。
 2. **DeepSeek-V4 混合注意力 (CSA + HCA)**: DeepSeek-V4 引入了 **压缩稀疏注意力 (CSA)** 与 **重度压缩注意力 (HCA)** 架构，针对 100 万 Token 以上超长上下文，将 KV 显存开销降低 90%。
 3. **极速互联与 Fabric 挂载内存**: 物理传输正向 **第 6 代 NVLink**、**UALink 2.0 开放 Fabric 协议** 以及 **CXL 3.1** 机架级共享内存池演进。
 4. **NVFP4 量化与 Agent 多分支 CoW**: 在 NVFP4 低精度推理下，状态层原生对齐 FP4 量化 Scale 因子，并为 Tree-of-Thought (ToT) Agentic 搜索提供零开销 Copy-on-Write 前缀共享。
@@ -29,8 +29,8 @@
                                            │
                                            ▼
  ┌───────────────────────────────────────────────────────────────────────────────────┐
- │ 2026 Q3 (计划中): Rubin CPX Prefill 解耦、C++ SDK 与一致性哈希                        │
- │ - Rubin CPX Prefill 卸载 / RCU 无锁 Radix Tree / C++ SDK / 自愈机制               │
+ │ 2026 Q3 (计划中): Prefill 解耦、C++ SDK 与一致性哈希                              │
+ │ - PD 握手 / RCU 无锁 Radix Tree / C++ SDK / 自愈机制                              │
  └─────────────────────────────────────────┬─────────────────────────────────────────┘
                                            │
                                            ▼
@@ -60,9 +60,9 @@
 
 ---
 
-### 2026 Q3: Rubin CPX Prefill 解耦、C++ SDK 与一致性哈希 (计划中)
+### 2026 Q3: Prefill 解耦、C++ SDK 与一致性哈希 (计划中)
 
-- [ ] **NVIDIA Rubin CPX 硬件 PD 握手**: 针对 Rubin CPX Prefill 芯片的 `pd_disaggregate_handshake` 硬件卸载逻辑 (`rubin_handshake.py` 会话契约)。
+- [ ] 在现有会话契约中加入**硬件辅助的 PD 握手**，协调加速器之间的状态传输。
 - [ ] **无锁并发 Radix Tree**: `nxradixtree-core` 中的 RCU (Read-Copy-Update) 节点遍历，提升 CPU 多核并发。
 - [x] ** Header-Only C++ Client SDK 增强**: 轻量级 C++ 客户端库 (`nexuskv_client.h`)，提供 Fail-Open 内存锁定与 `health_check()` 接口。
 - [x] **一致性哈希环自愈机制**: Go 控制面虚拟节点哈希环 (`hashring.go`)，提供节点健康探测与平滑故障转移。

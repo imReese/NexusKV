@@ -2,7 +2,6 @@
 
 #include "nexuskv_cuda.h"
 
-// Ampere (sm_80 / A100) NVLink 3 Accelerated MemHandle Path
 extern "C" NexusKVHalStatus nexuskv_cuda_register_ampere(uint64_t handle_id, void* ptr,
                                                          size_t size_bytes, int device_id,
                                                          NexusKVUnifiedMemHandle* out_handle) {

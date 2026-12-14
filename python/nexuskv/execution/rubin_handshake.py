@@ -33,11 +33,7 @@ class RubinHandshakeSession:
 
 
 class RubinCPXPrefillHandshake:
-    """NVIDIA Rubin CPX Hardware-Assisted Prefill-Decode Disaggregation Handshake Engine.
-
-    Manages physical hardware node pairing between Rubin CPX (Prefill specialized processor)
-    and Rubin HBM4 Decode nodes over NVLink 6 / UALink 2.0.
-    """
+    """Track handshake sessions and transfer progress between prefill and decode nodes."""
 
     def __init__(self, nvlink_bandwidth_gbps: float = 1800.0) -> None:
         self.nvlink_bandwidth_gbps = nvlink_bandwidth_gbps

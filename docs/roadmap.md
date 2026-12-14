@@ -4,9 +4,9 @@
 
 ## 💡 1. 2026 State-of-the-Art LLM Inference & Hardware Interconnects
 
-In 2026, the LLM inference ecosystem is undergoing rapid evolution led by **DeepSeek-V4** and the **NVIDIA Vera Rubin / Blackwell Ultra** platforms:
+The 2026 roadmap covers **DeepSeek-V4** and the challenges of sharing inference state across heterogeneous accelerators.
 
-1. **Hardware-Assisted Prefill-Decode (PD) Offloading**: With the introduction of **NVIDIA Rubin CPX** (a dedicated prefill accelerator) and Rubin HBM4 GPUs, Prefill and Decode are physically decoupled at the silicon level.
+1. **Prefill-decode (PD) disaggregation** places prefill and decode on separate accelerators. The prefill worker transfers the prompt state to the decode worker.
 2. **DeepSeek-V4 Hybrid Attention (CSA + HCA)**: DeepSeek-V4 introduces **Compressed Sparse Attention (CSA)** and **Heavily Compressed Attention (HCA)** for 1M+ token contexts, reducing KV memory burden by 90% compared to V3.
 3. **High-Speed Interconnects & Fabric-Attached Memory**: Physical transport is shifting to **6th-Gen NVLink**, **UALink 2.0 open fabric**, and **CXL 3.1** rack-scale memory pools.
 4. **NVFP4 Quantization & Agentic Multi-Branch CoW**: Under NVFP4 low-precision inference, the state layer natively aligns FP4 quantization scales and supports zero-overhead Copy-on-Write prefix sharing for Tree-of-Thought (ToT) agentic search.
@@ -29,8 +29,8 @@ In 2026, the LLM inference ecosystem is undergoing rapid evolution led by **Deep
                                            │
                                            ▼
  ┌───────────────────────────────────────────────────────────────────────────────────┐
- │ 2026 Q3 (Planned): Rubin CPX Prefill Disaggregation, C++ SDK & Consistent Hashing │
- │ - Rubin CPX Prefill Offloading / RCU Lock-Free Radix Tree / C++ SDK / Self-Healing │
+ │ 2026 Q3 (Planned): Prefill Disaggregation, C++ SDK & Consistent Hashing           │
+ │ - PD Handshake / RCU Lock-Free Radix Tree / C++ SDK / Self-Healing                │
  └─────────────────────────────────────────┬─────────────────────────────────────────┘
                                            │
                                            ▼
@@ -60,9 +60,9 @@ In 2026, the LLM inference ecosystem is undergoing rapid evolution led by **Deep
 
 ---
 
-### 2026 Q3: Rubin CPX Prefill Disaggregation, C++ SDK & Consistent Hashing (Planned)
+### 2026 Q3: Prefill Disaggregation, C++ SDK & Consistent Hashing (Planned)
 
-- [ ] **NVIDIA Rubin CPX Hardware PD Handshake**: Hardware-level `pd_disaggregate_handshake` offloading for Rubin CPX prefill processors (`rubin_handshake.py` session contract).
+- [ ] Extend the existing session contract with a **hardware-assisted PD handshake** to coordinate state transfers between accelerators.
 - [ ] **Lock-Free Concurrent Radix Tree**: RCU (Read-Copy-Update) node traversal in `nxradixtree-core` for high CPU core concurrency.
 - [x] **Header-Only C++ Client SDK Production Enhancements**: Lightweight C++ client library with fail-open health checks (`nexuskv_client.h`) for TensorRT-LLM, LMDeploy, and custom C++ gateways.
 - [x] **Consistent Hash Ring Self-Healing**: Virtual node hash ring in Go control plane with node health probing (`hashring.go`) for smooth worker failover and scaling.

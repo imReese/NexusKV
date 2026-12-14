@@ -2,7 +2,6 @@
 
 #include "nexuskv_cuda.h"
 
-// NVIDIA Rubin (sm_120 / Rubin Ultra) CPX 3.6TB/s NVLink 6 Multicast Path
 extern "C" NexusKVHalStatus nexuskv_cuda_register_rubin(uint64_t handle_id, void* ptr,
                                                         size_t size_bytes, int device_id,
                                                         NexusKVUnifiedMemHandle* out_handle) {

@@ -2,7 +2,6 @@
 
 #include "nexuskv_cuda.h"
 
-// Hopper (sm_90 / H100) TMA Async Memory & Distributed Shared Memory Path
 extern "C" NexusKVHalStatus nexuskv_cuda_register_hopper(uint64_t handle_id, void* ptr,
                                                          size_t size_bytes, int device_id,
                                                          NexusKVUnifiedMemHandle* out_handle) {

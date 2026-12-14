@@ -3,7 +3,7 @@
 NexusKV E2E Multi-Node Cluster Simulator & Benchmark Suite.
 Simulates a distributed LLM inference cluster with:
 - 3 Go Raft Control Plane Nodes
-- 4 Heterogeneous GPU Workers (NVIDIA Hopper/Blackwell, Ascend 910C)
+- 4 heterogeneous accelerator workers
 - Concurrent LLM prefill/decode inference workload
 - Cache mirroring, RDMA/SHM memory transport, and <1ms Fail-Open fallback verification.
 """

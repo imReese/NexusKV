@@ -2,7 +2,6 @@
 
 #include "nexuskv_cuda.h"
 
-// Blackwell (sm_100 / B200 / GB200) NVLink 6 Multicast & Hardware Decompress Path
 extern "C" NexusKVHalStatus nexuskv_cuda_register_blackwell(uint64_t handle_id, void* ptr,
                                                             size_t size_bytes, int device_id,
                                                             NexusKVUnifiedMemHandle* out_handle) {

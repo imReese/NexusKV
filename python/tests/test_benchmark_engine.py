@@ -1,10 +1,30 @@
+import os
+import sys
 import unittest
+from unittest.mock import Mock, patch
 
 from nexuskv.benchmarks.runner import BenchmarkStrategy, BenchmarkStrategyRunner
+from nexuskv.benchmarks.system_info import get_system_hardware_info
 from nexuskv.benchmarks.trace import BenchmarkTraceGenerator
 
 
 class TestBenchmarkEngine(unittest.TestCase):
+    def test_cuda_model_is_queried_only_for_local_reports(self):
+        torch = Mock()
+        torch.cuda.is_available.return_value = True
+        torch.cuda.get_device_name.return_value = "Test Device"
+        with patch.dict(sys.modules, torch=torch), patch("platform.system", return_value="Linux"):
+            for flag in ("CI", "GITHUB_ACTIONS"):
+                with self.subTest(flag=flag), patch.dict(os.environ, {flag: "true"}, clear=True):
+                    self.assertEqual(get_system_hardware_info()["device_class"], "NVIDIA CUDA")
+                    torch.cuda.get_device_name.assert_not_called()
+
+            with patch.dict(os.environ, clear=True):
+                self.assertEqual(
+                    get_system_hardware_info()["device_class"], "NVIDIA CUDA (Test Device)"
+                )
+                torch.cuda.get_device_name.assert_called_once_with(0)
+
     def test_synthetic_trace_generation(self):
         generator = BenchmarkTraceGenerator(seed=123)
         trace = generator.generate_synthetic_trace(num_requests=10)

@@ -14,7 +14,8 @@
 
 **NexusKV** 是专为大语言模型推理平台设计的下一代**通用模型状态智能与分布式内存基础设施层**。
 
-面向 **DeepSeek-V4**（CSA / HCA 混合 Attention）、**NVIDIA Vera Rubin (Rubin CPX / HBM4)** 以及 **UALink 2.0 / CXL 3.1** 时代，基于统一状态契约与多语言协同架构设计：
+NexusKV 采用统一的状态契约，面向 **DeepSeek-V4**（CSA / HCA 混合 Attention）、异构加速器和 **UALink 2.0 / CXL 3.1** 互联环境。
+
 - **分布式控制面 (Go)**：基于 Raft 协议提供分布式租约管理、自愈哈希环与多租户硬隔离配额（Quota）。
 - **高性能匹配与存储引擎 (Rust)**：`nxradixtree-core` 提供高并发前缀树匹配，`nexus-store` 提供锁页内存与 CXL/POSIX SHM 零拷贝管理。
 - **通用挂载与决策框架 (Python / C-FFI / C++)**：基于端到端有效收益评估方程（$G = T_{compute} - T_{cache} > 0$）决策传输路径，支持 NVFP4 量化 Scale 对齐并提供 <1ms Fail-Open 降级保障。

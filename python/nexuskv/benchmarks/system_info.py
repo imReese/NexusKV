@@ -31,7 +31,9 @@ def get_system_hardware_info() -> dict[str, str]:
             import torch
 
             if torch.cuda.is_available():
-                device_class = f"NVIDIA CUDA ({torch.cuda.get_device_name(0)})"
+                device_class = "NVIDIA CUDA"
+                if not (os.getenv("GITHUB_ACTIONS") or os.getenv("CI")):
+                    device_class += f" ({torch.cuda.get_device_name(0)})"
                 arch_type = "High Bandwidth Memory (HBM/NVLink)"
         except ImportError:
             pass
